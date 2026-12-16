@@ -622,10 +622,11 @@ add('11-5',{...D11, // the last warps. A gate sliding over the first drop; out o
             // squares in the dark - the near one throws you back to the start - and the door that jumps back when you
             // come out of the far one.
  start:7,door:28,doorMove:{to:[-3,0]},
- build:R=>{ROOM(R,2,6,29);R.pit(10,13);R.fill(15,2,15,13,'#');R.pit(19,24);R.set(17,14,'q');R.set(26,14,'t')},
+ build:R=>{ROOM(R,2,6,29);R.pit(10,13);R.fill(15,2,15,13,'#');R.pit(19,24);R.set(17,14,'q');R.set(26,14,'t');R.set(29,14,'r')},
  pieces:{m:WARP(10,12,'x',{states:[[0,0],[3,0]],durs:[.45,.45],lin:[0,1],loop:{every:1.4,phase:.2}}),x:HID(16,4,''),q:POP(),
-  a:WARP(20,16,'s',{rect:[20,14,20,16]}),s:HID(7,6,''),b:WARP(22,16,'c',{rect:[22,14,22,16],on:[['@',.25,1],['t',1.4,1]]}),c:HID(27,6,''),t:POP()},
- triggers:[{r:[16.2,12,2,2],cond:'ground',fire:[['q',.12,1]]}]});
+  a:WARP(20,16,'s',{rect:[20,14,20,16]}),s:HID(7,6,''),b:WARP(22,16,'c',{rect:[22,14,22,16],on:[['@',.25,1],['t',1.4,1],['r',.9,1]]}),c:HID(27,6,''),t:POP(),r:POP(),
+  S:ROLL(5.4,13.55,2.6,{stop:9.9,wait:.1}),e1:WARP(11,9,'s'),e2:WARP(13,9,'s'),a3:WARP(24,16,'s',{rect:[24,14,24,16]}),h:WARP(21,10,'s')},
+ triggers:[{r:[6.4,10,2,4],fire:[['S',1.8,'arm']]},{r:[16.2,12,2,2],cond:'ground',fire:[['q',.12,1]]}]});
 /* ---------- ACT II · LIGHT BRIDGES : lamps on the ledges throw beams across the pits, and light is solid ----------
    The rule, always visible: a lamp lights when you step up beside it; its beam GROWS across at a steady speed, HOLDS while
    the lamp's gauge runs down, then SHRINKS back home. Cross on it: outrun the tip and you fall off the end; dawdle and it
